@@ -11,12 +11,30 @@ ninja.data = [{
     },
   },{id: "nav-research",
           title: "research",
-          description: "In reversed chronological order.",
+          description: "",
           section: "Navigation",
           handler: () => {
             window.location.href = "/publications/";
           },
-        },{id: "news-joined-the-conceptualization-lab-to-be-advised-by-professor-ari-holtzman",
+        },{id: "nav-writing",
+          title: "writing",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/writing/";
+          },
+        },{id: "post-initial-inklings",
+      
+        title: "Initial Inklings",
+      
+      description: "",
+      section: "Posts",
+      handler: () => {
+        
+          window.location.href = "/writing/initial-inklings/";
+        
+      },
+    },{id: "news-joined-the-conceptualization-lab-to-be-advised-by-professor-ari-holtzman",
           title: 'Joined the Conceptualization Lab to be advised by Professor Ari Holtzman!',
           description: "",
           section: "News",},{id: "news-attended-and-presented-our-work-at-the-harms-and-risks-of-ai-in-military-workshop-at-mila-and-the-socially-responsible-language-modelling-research-workshop-at-neurips-2024",
