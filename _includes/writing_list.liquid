@@ -1,0 +1,67 @@
+{% comment %}
+  Lists everything in _posts. Per post, the front matter is:
+    title, date, topic (e.g. compression), series (optional, e.g. Hutter Prize)
+  Posts that share a series are grouped and numbered, oldest first, under the year of the newest part.
+  Topic filters appear once there are at least two topics.
+{% endcomment %}
+{% assign topics = site.posts | map: 'topic' | compact | uniq | sort %}
+{% assign seen = '|' %}
+{% assign current_year = '' %}
+
+{% if topics.size > 1 %}
+  <div class="writing-filters" role="group" aria-label="Filter by topic">
+    <button type="button" data-filter="all" aria-pressed="true">all</button>
+    {% for topic in topics %}
+      <button type="button" data-filter="{{ topic | slugify }}" aria-pressed="false">{{ topic }}</button>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<div class="writing-list">
+  {% for post in site.posts %}
+    {% if post.series %}
+      {% capture key %}|{{ post.series }}|{% endcapture %}
+      {% if seen contains key %}{% continue %}{% endif %}
+      {% assign seen = seen | append: post.series | append: '|' %}
+    {% endif %}
+
+    {% assign year = post.date | date: '%Y' %}
+    {% if year != current_year %}
+      <h2 class="writing-year">{{ year }}</h2>
+      {% assign current_year = year %}
+    {% endif %}
+
+    {% if post.series %}
+      {% assign parts = site.posts | where: 'series', post.series | sort: 'date' %}
+      {% assign part_topics = parts | map: 'topic' | compact | uniq %}
+      <div class="writing-entry" data-topics="{% for t in part_topics %}{{ t | slugify }} {% endfor %}">
+        <h3 id="{{ post.series | slugify }}">{{ post.series }}</h3>
+        <p class="writing-meta">
+          series{% if part_topics.size > 0 %} &middot; {{ part_topics | join: ', ' }}{% endif %}
+        </p>
+        <ol>
+          {% for part in parts %}
+            <li>
+              <a href="{{ part.url | relative_url }}">{{ part.title }}</a>
+              <span class="writing-meta">{{ part.date | date: '%B %Y' }}</span>
+            </li>
+          {% endfor %}
+        </ol>
+      </div>
+    {% else %}
+      <div class="writing-entry" data-topics="{{ post.topic | slugify }}">
+        <h3>
+          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        </h3>
+        <p class="writing-meta">
+          {{ post.date | date: '%B %Y' -}}
+          {%- if post.topic %} &middot; {{ post.topic }}{% endif %}
+        </p>
+      </div>
+    {% endif %}
+  {% endfor %}
+</div>
+
+{% if topics.size > 1 %}
+  <script defer src="{{ '/assets/js/writing-filter.js' | relative_url }}"></script>
+{% endif %}
