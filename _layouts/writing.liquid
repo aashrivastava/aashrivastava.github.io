@@ -1,0 +1,56 @@
+---
+layout: default
+---
+{% if page.series %}
+  {% assign parts = site.posts | where: 'series', page.series | sort: 'date' %}
+  {% for part in parts %}
+    {% if part.url == page.url %}
+      {% assign part_number = forloop.index %}
+      {% assign next_index = forloop.index %}
+      {% assign previous_index = forloop.index0 | minus: 1 %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+
+<!-- Kept inline: MathJax adds this element in the browser, so PurgeCSS would strip the rule from main.css -->
+<style>
+  .writing-post mjx-container[display='true'] {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+</style>
+
+<div class="post writing-post">
+  <header class="post-header">
+    <p class="writing-crumb">
+      {% if page.series %}
+        <a href="{{ '/writing/' | relative_url }}#{{ page.series | slugify }}">{{ page.series }}</a>, part {{ part_number }}
+        {%- if parts.size > 1 %} of {{ parts.size }}{% endif %}
+      {% else %}
+        <a href="{{ '/writing/' | relative_url }}">writing</a>
+      {% endif %}
+    </p>
+    <h1 class="post-title">{{ page.title }}</h1>
+    <p class="post-meta">{{ page.date | date: '%B %-d, %Y' }}</p>
+  </header>
+
+  <article class="post-content">{{ content }}</article>
+
+  {% if parts.size > 1 %}
+    <nav class="writing-nav" aria-label="Series">
+      <div>
+        {% if previous_index >= 0 %}
+          <span class="writing-meta">Previous</span>
+          <a href="{{ parts[previous_index].url | relative_url }}">{{ parts[previous_index].title }}</a>
+        {% endif %}
+      </div>
+      <div>
+        {% if next_index < parts.size %}
+          <span class="writing-meta">Next</span>
+          <a href="{{ parts[next_index].url | relative_url }}">{{ parts[next_index].title }}</a>
+        {% endif %}
+      </div>
+    </nav>
+  {% endif %}
+</div>
