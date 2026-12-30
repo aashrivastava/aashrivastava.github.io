@@ -7,7 +7,7 @@ series: Hutter Prize
 
 ## Introduction
 
-Inspired by a [YouTube video](https://youtu.be/qbsb9DpdZ6s?si=ppOpE8p11bf_1eyx) I watched on a whim on my couch at home, I have decided to begin tinkering around with the [Hutter Prize](http://prize.hutter1.net/). After establishing a foundation in the theory of lossless compression and classical techniques, I forked [strongest entry at the time](https://github.com/RileyLeff/cmix-neif-brainfreeze), Riley Leff’s brainfreeze, and started running experiments. This document covers two initial ideas: sweeping the size penalty and tokenization.
+Inspired by a [YouTube video](https://youtu.be/qbsb9DpdZ6s?si=ppOpE8p11bf_1eyx) I watched on a whim on my couch at home, I have decided to begin tinkering around with the [Hutter Prize](http://prize.hutter1.net/). After establishing a foundation in the theory of lossless compression and classical techniques, I forked the [strongest entry at the time](https://github.com/RileyLeff/cmix-neif-brainfreeze), Riley Leff’s brainfreeze, and started running experiments. This document covers two initial ideas: sweeping the size penalty and tokenization.
 
 ## Setup and Baselines
 
