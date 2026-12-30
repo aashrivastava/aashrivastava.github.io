@@ -9,7 +9,7 @@ social: false
 
 <div class="home-text" markdown="1">
 
-Hey, I'm Aryan. I earned my bachelor's in math and master's in computer science from UChicago in 2026. While in school, I was a part of the [Conceptualization Lab](https://conceptualization.ai/) and UChicago's [Existential Risk Lab](https://xrisk.uchicago.edu/), where I researched both applied and fundamental capabilities of AI.
+Hey, I'm Aryan. I earned my bachelor's in math and master's in computer science from UChicago in 2026. While in school, I was a part of Ari Holtzman's Conceptualization Lab and UChicago's [Existential Risk Lab](https://xrisk.uchicago.edu/), where I researched both applied and fundamental capabilities of AI.
 
 I am now working as a software engineer at [McMaster-Carr](https://www.mcmaster.com), where I'm working on improving the website as well as their LLM products.
 
